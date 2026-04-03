@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colorful Shop</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+  color: #000;
+  overflow-x: hidden;
+}
+
+h2 {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.scroll-container {
+  display: flex;
+  justify-content: center; /* Продукти по центру */
+  overflow-x: auto;
+  gap: 20px;
+  padding: 20px;
+}
+
+.item {
+  flex: 0 0 auto;
+  width: 200px;
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.item.active {
+  box-shadow: 0 0 15px #39d353;
+  transform: scale(1.05);
+}
+
+.item img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.basket {
+  margin-top: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #555;
+  transition: color 0.2s;
+}
+
+.basket.active {
+  color: #39d353;
+}
+
+/* Галочка під продуктами для переходу до меню опцій */
+#nextBtn {
+  display: block;
+  margin: 10px auto 30px auto;
+  padding: 20px;
+  font-size: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #39d353;
+  color: #fff;
+  cursor: pointer;
+}
+
+#optionsMenu {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  display: none;
+  z-index: 100;
+  width: 320px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+.option-group {
+  margin-bottom: 20px;
+}
+
+.option-group h3 {
+  margin-bottom: 10px;
+}
+
+.color-option, .memory-option {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.color-option.active, .memory-option.active {
+  border-color: #39d353;
+}
+
+.color-blue { background: #2196F3; }
+.color-orange { background: #FF9800; }
+.color-white { background: #fff; border: 2px solid #ccc; }
+.color-green { background: #4CAF50; }
+
+.memory-128 { background: #eee; display:flex; justify-content:center; align-items:center; font-weight:bold; }
+.memory-512 { background: #ccc; display:flex; justify-content:center; align-items:center; font-weight:bold; }
+.memory-1T { background: #999; display:flex; justify-content:center; align-items:center; font-weight:bold; }
+
+#box {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 180px;
+  display: none;
+  pointer-events: none;
+  z-index: 50;
+}
+
+#box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+<body>
+
+<h2>Choose Your Product</h2>
+<div class="scroll-container" id="productList">
+  <div class="item" onclick="toggleItem(this)">
+    <img src="https://i.ibb.co/vCX0vT9h/IMG-0544.jpg" alt="Product 1">
+    <div class="basket" onclick="toggleBasket(event, this)">🛒</div>
+  </div>
+  <div class="item" onclick="toggleItem(this)">
+    <img src="https://i.ibb.co/G48ZmLHJ/IMG-0543.jpg" alt="Product 2">
+    <div class="basket" onclick="toggleBasket(event, this)">🛒</div>
+  </div>
+  <div class="item" onclick="toggleItem(this)">
+    <img src="https://i.ibb.co/XxDF1xcn/IMG-0542.jpg" alt="Product 3">
+    <div class="basket" onclick="toggleBasket(event, this)">🛒</div>
+  </div>
+  <div class="item" onclick="toggleItem(this)">
+    <img src="https://i.ibb.co/wNJwSrr4/IMG-0541.jpg" alt="Product 4">
+    <div class="basket" onclick="toggleBasket(event, this)">🛒</div>
+  </div>
+  <div class="item" onclick="toggleItem(this)">
+    <img src="https://i.ibb.co/fVk4N9py/IMG-0545.jpg" alt="Product 5">
+    <div class="basket" onclick="toggleBasket(event, this)">🛒</div>
+  </div>
+  <div class="item" onclick="toggleItem(this)">
+    <img src="https://i.ibb.co/H32VqBq/IMG-0546.jpg" alt="Product 6">
+    <div class="basket" onclick="toggleBasket(event, this)">🛒</div>
+  </div>
+  <div class="item" onclick="toggleItem(this)">
+    <img src="https://i.ibb.co/Z6Z79MVN/IMG-0547.jpg" alt="Product 7">
+    <div class="basket" onclick="toggleBasket(event, this)">🛒</div>
+  </div>
+  <div class="item" onclick="toggleItem(this)">
+    <img src="https://i.ibb.co/B20RYXbY/IMG-0548.jpg" alt="Product 8">
+    <div class="basket" onclick="toggleBasket(event, this)">🛒</div>
+  </div>
+</div>
+
+<!-- Галочка для переходу до меню опцій -->
+<button id="nextBtn" onclick="openOptions()">✔️</button>
+
+<div id="optionsMenu">
+  <div class="option-group">
+    <h3>COLOR</h3>
+    <div class="color-option color-blue" onclick="selectColor(this)"></div>
+    <div class="color-option color-orange" onclick="selectColor(this)"></div>
+    <div class="color-option color-white" onclick="selectColor(this)"></div>
+    <div class="color-option color-green" onclick="selectColor(this)"></div>
+  </div>
+  <div class="option-group">
+    <h3>GB</h3>
+    <div class="memory-option memory-128" onclick="selectMemory(this)">128</div>
+    <div class="memory-option memory-512" onclick="selectMemory(this)">512</div>
+    <div class="memory-option memory-1T" onclick="selectMemory(this)">1T</div>
+  </div>
+  <!-- Фінальна галочка по центру -->
+  <button id="finalBtn" onclick="packBox()" style="margin-top:10px; padding:15px; font-size:24px; border-radius:50%; border:none; background:#39d353; color:#fff; cursor:pointer;">✔️</button>
+</div>
+
+<div id="box">
+  <img src="https://i.ibb.co/N4CyFZy/IMG-0621.png" alt="Box">
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+let selectedItems = [];
+let selectedColor = null;
+let selectedMemory = null;
+
+function toggleItem(item){
+  item.classList.toggle("active");
+  const basket = item.querySelector(".basket");
+  basket.classList.toggle("active");
+  if(item.classList.contains("active")){
+    if(!selectedItems.includes(item)) selectedItems.push(item);
+  }else{
+    selectedItems = selectedItems.filter(i=>i!==item);
+  }
+}
+
+function toggleBasket(e,basket){
+  e.stopPropagation();
+  const item = basket.parentElement;
+  toggleItem(item);
+}
+
+function openOptions(){
+  if(selectedItems.length===0) return;
+  document.getElementById("optionsMenu").style.display='block';
+  document.getElementById("nextBtn").style.display='none'; // ховаємо галочку під продуктами
+}
+
+function selectColor(el){
+  document.querySelectorAll('.color-option').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  selectedColor = el.className.split(' ')[1];
+}
+
+function selectMemory(el){
+  document.querySelectorAll('.memory-option').forEach(m=>m.classList.remove('active'));
+  el.classList.add('active');
+  selectedMemory = el.innerText;
+}
+
+function packBox(){
+  if(!selectedColor || !selectedMemory) return;
+  const box = document.getElementById("box");
+  box.style.display = 'block';
+
+  const boxRect = box.getBoundingClientRect();
+
+  selectedItems.forEach(item => {
+    let clone = item.cloneNode(true);
+    clone.style.position = 'fixed';
+    const itemRect = item.getBoundingClientRect();
+    clone.style.top = itemRect.top+'px';
+    clone.style.left = itemRect.left+'px';
+    clone.style.width = item.offsetWidth+'px';
+    document.body.appendChild(clone);
+
+    // Анімація падіння в центр коробки
+    clone.animate([
+      { transform: 'translate(0,0) scale(1)' },
+      { transform: `translate(${boxRect.left + boxRect.width/2 - itemRect.left - item.offsetWidth/2}px, ${boxRect.top + boxRect.height/2 - itemRect.top - item.offsetHeight/2}px) scale(0.5)` }
+    ], { duration: 800, easing: 'ease-in' }).onfinish = ()=>clone.remove();
+  });
+
+  document.getElementById("optionsMenu").style.display='none';
+  setTimeout(runConfetti, 900);
+}
+
+function runConfetti(){
+  const canvas = document.getElementById('confettiCanvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const ctx = canvas.getContext('2d');
+
+  let pieces=[];
+  const centerX=canvas.width/2;
+  const centerY=canvas.height/2;
+
+  for(let i=0;i<300;i++){
+    const angle=Math.random()*2*Math.PI;
+    const speed=Math.random()*8+4;
+    pieces.push({x:centerX,y:centerY,r:Math.random()*8+4,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed,color:`hsl(${Math.random()*360},100%,50%)`});
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      ctx.beginPath();
+      ctx.fillStyle=p.color;
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+      p.x+=p.dx;
+      p.y+=p.dy;
+      p.dy+=0.2;
+      p.x+=Math.sin(p.y*0.05)*0.5;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+  setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),3000);
+}
+</script>
+
+</body>
+</html>
